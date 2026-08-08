@@ -8,21 +8,24 @@ live scanner uses.
 
 ## Honest status
 
-The engine is complete and tested, **but the strategy as configured is not
-profitable** on the only history currently available (59 days of 15-minute
-candles from yfinance, 10 large caps, net of 0.05% slippage + 0.03% brokerage
-per side):
+The engine is complete and tested, **but the strategy as configured loses
+money** on the only history currently available (59 days of 15-minute candles
+from yfinance, net of 0.05% slippage + 0.03% brokerage per side, one position
+per symbol at a time, scaling out at 1R/2R/3R with breakeven after T1):
 
-| mode | trades | win rate | profit factor | expectancy | max DD |
+| run | trades | win rate | profit factor | expectancy | max DD |
 |---|---|---|---|---|---|
-| intraday | 218 | 38.1% | 0.67 | -0.13% | -30.8% |
-| BTST | 146 | 45.9% | 0.81 | -0.13% | -26.6% |
+| intraday, 90 symbols | 1914 | 37.8% | 0.58 | -0.20% | -98.0% |
+| intraday, 10 large caps | 218 | 38.1% | 0.67 | -0.13% | -30.8% |
+| BTST, 10 large caps | 146 | 45.9% | 0.81 | -0.13% | -26.6% |
 
 Do not trade this live. Two things must happen first: a real 200-day 15-minute
 data source (yfinance caps intraday history at ~60 days), and a strategy
-revision driven by the ablation table in the generated report — which already
-shows that the RSI, MACD and volume filters currently *cost* expectancy while
-ADX, candlesticks and chart patterns add it.
+revision driven by the ablation table in the generated report. That table
+already says the uncomfortable part out loud — across 1914 trades only the
+chart-pattern and EMA-stack filters add expectancy, the 80-89 score band does
+*not* outperform the 70-79 band, and most trades die at the session close
+rather than at a target.
 
 ## Install
 
