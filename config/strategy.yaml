@@ -1,0 +1,81 @@
+# All strategy thresholds and score weights live here so they can be tuned
+# without touching code. Weights must sum to 100 (Slide 7 of the requirement).
+
+indicators:
+  ema_fast: 20
+  ema_mid: 50
+  ema_slow: 200
+  rsi_period: 14
+  macd_fast: 12
+  macd_slow: 26
+  macd_signal: 9
+  adx_period: 14
+  atr_period: 14
+  supertrend_period: 10
+  supertrend_multiplier: 3.0
+  volume_avg_period: 20
+
+thresholds:
+  rsi_bull: 60.0
+  rsi_bear: 40.0
+  adx_min: 25.0
+  volume_ratio_min: 1.5
+
+weights:
+  ema_stack: 20
+  supertrend: 15
+  adx: 15
+  rsi: 10
+  macd: 10
+  volume: 10
+  candlestick: 10
+  chart_pattern: 10
+
+ratings:
+  # lower bound (inclusive) -> label
+  - {min: 95, stars: 5, label: "Exceptional setup"}
+  - {min: 90, stars: 5, label: "Strong actionable setup"}
+  - {min: 80, stars: 4, label: "Good setup / watch for trigger"}
+  - {min: 70, stars: 3, label: "Watchlist"}
+
+min_alert_score: 70
+
+candlestick:
+  doji_body_ratio: 0.10        # body <= 10% of range => doji
+  long_shadow_ratio: 2.0       # shadow >= 2x body
+  small_opposite_shadow: 0.30  # opposite shadow <= 30% of range
+  trend_lookback: 5            # bars used to establish prior swing context
+
+swings:
+  fractal_window: 2            # bars each side for pivot confirmation
+  atr_noise_multiplier: 0.5    # min swing size in ATR units
+
+chart_patterns:
+  level_tolerance: 0.02        # 2% tolerance when matching tops/bottoms
+  min_pivots: 4
+  flag_max_retrace: 0.5
+  max_pattern_bars: 120
+
+trade_plan:
+  entry_mode: close            # close | break_of_high
+  sl_swing_lookback: 10        # bars to search for the structural swing
+  sl_atr_buffer: 0.5           # ATR multiple added beyond the swing
+  max_risk_pct: 2.5            # cap risk per trade as % of entry
+  min_risk_pct: 0.2            # floor to avoid absurd RR from a tiny stop
+  target_r_multiples: [1.0, 2.0, 3.0]
+
+confirmation:
+  require_closed_candle: true
+  cooldown_bars: 8             # min 15m bars before the same setup can re-alert
+  rearm_on_score_band_change: true
+
+backtest:
+  slippage_pct: 0.05
+  brokerage_pct: 0.03
+  intraday_exit_time: "15:15"
+  max_holding_bars: 25         # intraday: one session of 15m bars
+  btst_max_holding_bars: 50
+  exit_policy: scale_out       # scale_out | final_target
+  scale_out_fractions: [0.4, 0.3, 0.3]   # book size at T1 / T2 / T3
+  breakeven_after_target: 1    # move SL to entry once this target fills (0 = never)
+  allow_overlapping_trades: false

@@ -1,0 +1,2 @@
+[console_scripts]
+nse-scanner = nse_scanner.cli:main
